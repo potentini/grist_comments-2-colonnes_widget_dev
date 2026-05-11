@@ -72,7 +72,7 @@
 
     .widget-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.9fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
       gap: 12px;
       align-items: start;
     }
@@ -113,13 +113,13 @@
 
     .messages-body {
       padding: 10px;
-      max-height: calc(100vh - 76px);
+      max-height: calc(100vh - 32px);
       overflow: auto;
     }
 
     .composer-body {
       padding: 10px;
-      height: calc(100vh - 76px);
+      height: calc(100vh - 32px);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -393,30 +393,6 @@
       color: #fff;
       cursor: pointer;
     }
-
-    @media (max-width: 900px) {
-      .widget-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #chat .widget-grid > .panel:last-child {
-        position: static;
-      }
-
-      .messages-body {
-        max-height: none;
-      }
-
-      .composer-body {
-        height: auto;
-      }
-
-      .editor-container,
-      .ql-container.ql-snow,
-      .ql-editor {
-        min-height: 110px;
-      }
-    }
   </style>
 </head>
 <body>
@@ -444,20 +420,13 @@
     <div class="widget-grid">
       <!-- Colonne gauche : messages -->
       <section class="panel">
-        <div class="panel-header">
-          <span id="messages-title" class="panel-title">Messages</span>
-        </div>
         <div id="msg-container" class="messages-body"></div>
       </section>
 
       <!-- Colonne droite : rédaction -->
       <section class="panel">
-        <div class="panel-header">
-          <span id="composer-panel-title" class="panel-title">Nouveau message</span>
-        </div>
         <div class="composer-body">
           <div class="composer-topbar">
-            <span id="new-title" class="composer-title">Nouveau message</span>
             <div class="composer-actions-inline">
               <button id="cancel-edit" class="secondary-btn" type="button">Annuler</button>
               <button id="toolbar-toggle" class="toolbar-toggle" type="button" title="Afficher / masquer la barre de mise en forme">Aa</button>
